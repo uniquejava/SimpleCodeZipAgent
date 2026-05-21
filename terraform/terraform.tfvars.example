@@ -1,0 +1,12 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is git-ignored to avoid committing secrets.
+
+aws_region = "ap-northeast-1"
+agent_name = "SimpleCodeZipAgent"
+
+# Environment variables injected into the agent runtime at startup.
+# The agent reads OPENAI_API_KEY via os.getenv() in model/load.py.
+# For production, prefer AWS Secrets Manager over plaintext env vars.
+extra_env_vars = {
+  OPENAI_API_KEY = "sk-..."
+}

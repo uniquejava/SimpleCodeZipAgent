@@ -1,0 +1,14 @@
+# Build artifacts
+.build/
+*.zip
+
+# Terraform state and cache
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+*.tfplan
+
+# Sensitive variable files
+*.tfvars
+!terraform.tfvars.example
