@@ -11,5 +11,9 @@ cdk/node_modules/
 # Ephemeral Staging
 .cache/*
 
+# Build artifacts (agentcore package output)
+*.zip
+SimpleCodeZipAgent/
+
 # Exception: Commit the State
 !.cli/deployed-state.json
