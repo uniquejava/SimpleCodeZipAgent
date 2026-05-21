@@ -7,7 +7,17 @@
     "agentcore:created-by": "agentcore-cli",
     "agentcore:project-name": "SimpleCodeZipAgent"
   },
-  "runtimes": [],
+  "runtimes": [
+    {
+      "name": "SimpleCodeZipAgent",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/SimpleCodeZipAgent/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "PUBLIC",
+      "protocol": "HTTP"
+    }
+  ],
   "memories": [],
   "credentials": [],
   "evaluators": [],
