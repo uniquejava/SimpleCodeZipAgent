@@ -121,34 +121,13 @@ cd agentcore/cdk && npm install && npx cdk deploy
 
 ## Local Development
 
-### Option 1 — `agentcore dev` (recommended)
-
-Reads `agentcore/.env.local`, starts a web chat UI at `http://localhost:3000`, and hot-reloads on code changes.
+Configure `agentcore/.env.local`, then run:
 
 ```bash
-agentcore dev
+agentcore dev   # web chat UI at http://localhost:3000, hot-reload
 ```
 
-`agentcore/.env.local` must contain:
-```
-LLM_PROVIDER=openai
-OPENAI_BASE_URL=https://...
-OPENAI_API_KEY=sk-...
-OPENAI_MODEL=gpt-4.1
-AWS_REGION=ap-northeast-1
-```
-
-### Option 2 — uvicorn `--reload`
-
-Direct ASGI server with hot reload. `app.run()` uses a live object (incompatible with `--reload`), so use string-based import:
-
-```bash
-cd app/SimpleCodeZipAgent
-export OPENAI_API_KEY=sk-... OPENAI_BASE_URL=https://... OPENAI_MODEL=gpt-4.1
-uv run uvicorn main:app --reload --port 8080
-```
-
-Test: `curl -s -X POST http://localhost:8080/invocations -H "Content-Type: application/json" -d '{"prompt": "hi"}'`
+See [AGENTCORE_CLI_EQUIVALENT.md](../AGENTCORE_CLI_EQUIVALENT.md) for the uvicorn alternative and invoke/logs/traces commands.
 
 ## Editing Schemas
 
@@ -162,17 +141,16 @@ When modifying JSON config files:
 
 ## CLI Commands
 
-| Command | Description |
+`agentcore invoke`, `agentcore logs`, and `agentcore traces` do not work for Terraform-deployed runtimes.
+See **[AGENTCORE_CLI_EQUIVALENT.md](../AGENTCORE_CLI_EQUIVALENT.md)** for verified alternatives.
+
+| Command | Notes |
 | --- | --- |
 | `agentcore create` | Create a new project |
 | `agentcore add <resource>` | Add agent, memory, credential, gateway, evaluator, policy |
 | `agentcore remove <resource>` | Remove a resource |
-| `agentcore dev` | Run agent locally with hot-reload |
-| `agentcore status` | Show deployment status |
-| `agentcore invoke` | Invoke agent (local or deployed) |
-| `agentcore logs` | View agent logs |
-| `agentcore traces` | View agent traces |
-| `agentcore eval` | Run evaluations against an agent |
-| `agentcore package` | Package agent artifacts |
-| `agentcore validate` | Validate configuration |
-| `agentcore pause` / `resume` | Pause or resume a deployed agent |
+| `agentcore dev` | Run locally with hot-reload |
+| `agentcore validate` | Validate `agentcore.json` |
+| `agentcore package` | Build zip artifact |
+| `agentcore status --runtime-id <id>` | Check runtime status (works with Terraform) |
+| `agentcore invoke` / `logs` / `traces` | ❌ Broken for Terraform runtimes — see AGENTCORE_CLI_EQUIVALENT.md |
