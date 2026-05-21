@@ -4,9 +4,12 @@
 aws_region = "ap-northeast-1"
 agent_name = "SimpleCodeZipAgent"
 
-# Environment variables injected into the agent runtime at startup.
-# The agent reads OPENAI_API_KEY via os.getenv() in model/load.py.
-# For production, prefer AWS Secrets Manager over plaintext env vars.
-extra_env_vars = {
-  OPENAI_API_KEY = "sk-..."
-}
+# OpenAI API key — stored in AWS Secrets Manager, never injected as a plaintext env var.
+openai_api_key = "sk-..."
+
+# OpenAI-compatible base URL — stored in SSM Parameter Store.
+# Leave empty to use the SDK default (api.openai.com).
+openai_base_url = ""
+
+# Additional environment variables injected into the agent runtime.
+extra_env_vars = {}

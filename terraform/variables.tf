@@ -15,17 +15,20 @@ variable "agent_name" {
   }
 }
 
+variable "openai_api_key" {
+  description = "OpenAI API key — stored in Secrets Manager, never injected as a plaintext env var."
+  type        = string
+  sensitive   = true
+}
+
+variable "openai_base_url" {
+  description = "OpenAI-compatible base URL — stored in SSM Parameter Store. Leave empty to use the SDK default (api.openai.com)."
+  type        = string
+  default     = ""
+}
+
 variable "extra_env_vars" {
-  description = <<-EOT
-    Additional environment variables injected into the agent runtime.
-    Use this to pass credentials or config your agent code reads via os.getenv().
-    Example (terraform.tfvars):
-      extra_env_vars = {
-        OPENAI_API_KEY = "sk-..."
-      }
-    Note: For production, consider Secrets Manager + a retrieval pattern instead of
-    passing secrets as plaintext env vars.
-  EOT
+  description = "Additional environment variables injected into the agent runtime."
   type        = map(string)
   default     = {}
   sensitive   = true

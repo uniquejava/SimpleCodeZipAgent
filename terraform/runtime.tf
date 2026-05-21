@@ -39,8 +39,12 @@ resource "aws_bedrockagentcore_agent_runtime" "main" {
   environment_variables = merge(
     var.extra_env_vars,
     {
-      _CODE_VERSION = null_resource.build.triggers["source_hash"]
-    }
+      _CODE_VERSION             = null_resource.build.triggers["source_hash"]
+      OPENAI_API_KEY_SECRET_ARN = aws_secretsmanager_secret.openai_api_key.arn
+    },
+    var.openai_base_url != "" ? {
+      OPENAI_BASE_URL_PARAMETER_NAME = aws_ssm_parameter.openai_base_url[0].name
+    } : {}
   )
 
   depends_on = [aws_s3_object.deployment_zip]

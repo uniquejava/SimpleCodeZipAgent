@@ -100,6 +100,24 @@ resource "aws_iam_role_policy" "agent_runtime" {
         Effect = "Allow"
         Action = ["s3:ListBucket"]
         Resource = [aws_s3_bucket.code.arn]
+      },
+      # Secrets Manager — runtime fetches the OpenAI API key at startup
+      {
+        Sid    = "SecretsManagerReadApiKey"
+        Effect = "Allow"
+        Action = ["secretsmanager:GetSecretValue"]
+        Resource = [
+          "arn:aws:secretsmanager:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:secret:${var.agent_name}/*"
+        ]
+      },
+      # SSM Parameter Store — runtime fetches the OpenAI base URL at startup
+      {
+        Sid    = "SSMReadParameters"
+        Effect = "Allow"
+        Action = ["ssm:GetParameter"]
+        Resource = [
+          "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter/${var.agent_name}/*"
+        ]
       }
     ]
   })
